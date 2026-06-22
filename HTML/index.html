@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Lin Te</title>
+
+<style>
+
+:root{
+    --dorado:#D4AF37;
+    --negro:#0F1011;
+    --gris:#1a1c1f;
+    --blanco:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter",sans-serif;
+    h2{
+    font-family:"Cormorant Garamond",serif;
+    letter-spacing:1px;
+}
+}
+
+body{
+
+    background:
+    radial-gradient(
+        circle at top,
+        rgba(212,175,55,.08),
+        transparent 35%
+    ),
+    linear-gradient(
+        180deg,
+        #101112 0%,
+        #090909 100%
+    );
+
+    color:var(--blanco);
+    padding:20px;
+}
+.progress-bar{
+
+    width:100%;
+    max-width:500px;
+
+    height:8px;
+
+    margin:15px auto 35px;
+
+    background:#222;
+
+    border-radius:999px;
+
+    overflow:hidden;
+}
+
+.progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #c79d1f,
+        #e8ca68
+    );
+
+    transition:.5s;
+}
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.logo{
+    width:min(90vw,420px);
+    height:auto;
+    display:block;
+    margin:0 auto 30px;
+    filter:
+        drop-shadow(0 0 20px rgba(212,175,55,.15))
+        drop-shadow(0 0 40px rgba(212,175,55,.08));
+}
+
+.subtitle{
+    font-size:1rem;
+    opacity:.85;
+}
+
+.progress{
+    text-align:center;
+    font-size:1.1rem;
+    font-weight:700;
+    color:var(--dorado);
+    margin-bottom:25px;
+}
+
+.secret{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:40px;
+}
+
+.letter-box{
+    width:55px;
+    height:55px;
+    background:var(--dorado);
+    color:transparent;
+    border-radius:12px;
+    border:2px solid var(--dorado);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.5rem;
+    font-weight:bold;
+    transition:.4s;
+}
+
+.letter-box.revealed{
+
+    color:#111;
+
+    transform:
+    scale(1.08);
+
+    box-shadow:
+    0 0 20px rgba(212,175,55,.35),
+    0 0 50px rgba(212,175,55,.15);
+}
+
+.question{
+    background:#af8d1d;
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:16px;
+}
+
+.question p{
+    margin-bottom:12px;
+    font-weight:600;
+    line-height:1.4;
+}
+
+.input-row{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:14px;
+    border-radius:10px;
+    border:2px solid var(--dorado);
+    background:#141516;
+    color:white;
+    font-size:1rem;
+}
+
+input:focus{
+    outline:none;
+    border-color:#f0d878;
+}
+
+button{
+    background:var(--dorado);
+    color:var(--negro);
+    border:none;
+    padding:14px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.success{
+    color:#2ecc71;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.error{
+    color:#ff6b6b;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.final-screen{
+    display:none;
+    text-align:center;
+    margin-top:50px;
+    padding:40px;
+    border-radius:20px;
+    background:var(--gris);
+}
+
+.final-screen h2{
+    color:var(--dorado);
+    font-size:clamp(2rem,5vw,3.5rem);
+    margin-bottom:15px;
+}
+
+.tea{
+    font-size:5rem;
+    margin-bottom:15px;
+}
+
+.final-screen p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.7;
+}
+
+@media(max-width:768px){
+
+   .letter-box{
+
+    width:58px;
+    height:58px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #e8ca68,
+        #c79d1f
+    );
+
+    color:transparent;
+
+    border-radius:14px;
+
+    border:none;
+
+    box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.2);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:1.5rem;
+    font-weight:700;
+
+    transition:.4s;
+}
+
+    .input-row{
+        flex-direction:column;
+    }
+
+    button{
+        width:100%;
+    }
+
+    .question{
+        padding:18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<img src="Recurso7.png" alt="Linaje Te" class="logo">
+
+<p class="subtitle">
+Resolvé las consignas y descubrí la frase secreta.
+</p>
+
+</header>
+
+<div class="progress">
+Letras descubiertas:
+<span id="contador">0</span>/14
+</div>
+<div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div class="secret" id="secretWord"></div>
+
+<div id="questions"></div>
+
+<div class="final-screen" id="finalScreen">
+
+<div class="tea">🍵</div>
+
+<h2>EL TÉ COMO RITUAL</h2>
+
+<p>
+El té no es solamente una bebida.
+Es una pausa, una experiencia y una forma de habitar el momento.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const data = [
+
+{question:"Té fermentado tradicional chino.",answer:"PUERH",letter:"E"},
+{question:"Nombre de la marca número 1 en té.",answer:"LINAJE",letter:"L"},
+{question:"Magnitud física que mide el nivel de energía térmica.",answer:"TEMPERATURA",letter:"T"},
+{question:"Planta de la que provienen todos los tés.",answer:"CAMELIA",letter:"E"},
+{question:"País muy asociado al té oolong.",answer:"CHINA",letter:"C"},
+{question:"Té de oxidación parcial.",answer:"OOLONG",letter:"O"},
+{question:"Proceso mediante el cual las hojas liberan sus compuestos en el agua.",answer:"MACERAR",letter:"M"},
+{question:"Aroma frecuente en algunos oolong.",answer:"ORQUIDEA",letter:"O"},
+{question:"Lo que buscamos al tomar té con calma.",answer:"RELAJACION",letter:"R"},
+{question:"Proceso de poner hojas en agua caliente.",answer:"INFUSION",letter:"I"},
+{question:"Bebida caliente preparada con hojas.",answer:"TE",letter:"T"},
+{question:"Estado de calma y silencio que acompaña una buena taza de té.",answer:"QUIETUD",letter:"U"},
+{question:"Color del té amarillo.",answer:"AMARILLO",letter:"A"},
+{question:"Lo contrario de rápido al tomar una infusión.",answer:"LENTO",letter:"L"}
+
+];
+
+const questionsContainer=document.getElementById("questions");
+const secretContainer=document.getElementById("secretWord");
+const counter=document.getElementById("contador");
+
+let discovered=0;
+
+data.forEach((item,index)=>{
+
+const letterBox=document.createElement("div");
+letterBox.classList.add("letter-box");
+letterBox.id="letter-"+index;
+secretContainer.appendChild(letterBox);
+
+const div=document.createElement("div");
+div.classList.add("question");
+
+div.innerHTML=`
+<p>${index+1}. ${item.question}</p>
+
+<div class="input-row">
+<input id="input-${index}" autocomplete="off">
+<button onclick="checkAnswer(${index})">
+Validar
+</button>
+</div>
+
+<div id="msg-${index}"></div>
+`;
+
+questionsContainer.appendChild(div);
+
+});
+
+function normalize(text){
+
+return text
+.toUpperCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.trim();
+
+}
+
+function checkAnswer(index){
+
+const input=document.getElementById(`input-${index}`);
+const msg=document.getElementById(`msg-${index}`);
+
+const answer=normalize(data[index].answer);
+const user=normalize(input.value);
+
+if(user===answer){
+
+if(!input.disabled){
+
+input.disabled=true;
+
+const box=document.getElementById(`letter-${index}`);
+
+box.textContent=data[index].letter;
+box.classList.add("revealed");
+
+discovered++;
+counter.textContent=discovered;
+document.getElementById("progressFill").style.width =
+(discovered/data.length)*100 + "%";
+
+msg.innerHTML='<div class="success">✅ Correcto</div>';
+
+if(discovered===data.length){
+
+document.getElementById("finalScreen").style.display="block";
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+}
+
+}
+
+}else{
+
+msg.innerHTML='<div class="error">❌ Intentá nuevamente</div>';
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
